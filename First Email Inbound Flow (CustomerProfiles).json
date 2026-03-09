@@ -1,0 +1,182 @@
+{
+    "Version": "2019-10-30",
+    "StartAction": "f493079b-5671-41c6-9065-7249f1d1dc54",
+    "Metadata": {
+        "entryPointPosition": {
+            "x": 40,
+            "y": 40
+        },
+        "ActionMetadata": {
+            "c2cae8ac-f664-4393-bc1f-60a84c40867d": {
+                "position": {
+                    "x": 1274.4,
+                    "y": 131.2
+                }
+            },
+            "f493079b-5671-41c6-9065-7249f1d1dc54": {
+                "position": {
+                    "x": 144.8,
+                    "y": 32
+                }
+            },
+            "98ee6dcb-53ad-4904-9093-bd71e271071c": {
+                "position": {
+                    "x": 1051.2,
+                    "y": 76.8
+                }
+            },
+            "cc1482b8-87e4-4e3a-a259-804cd6010ef0": {
+                "position": {
+                    "x": 595.2,
+                    "y": -7.2
+                },
+                "parameters": {
+                    "ProfileRequestData": {
+                        "ProfileId": {
+                            "useDynamic": true
+                        },
+                        "ContactId": {
+                            "useDynamic": true
+                        }
+                    }
+                }
+            },
+            "c1ea3edc-edbf-4c87-b1e0-bca66c17ac71": {
+                "position": {
+                    "x": 360,
+                    "y": 33.6
+                },
+                "parameters": {
+                    "ProfileRequestData": {
+                        "IdentifierName": {
+                            "displayName": "Email"
+                        },
+                        "IdentifierValue": {
+                            "useDynamic": true
+                        }
+                    }
+                },
+                "useDynamic": {
+                    "IdentifierName": true,
+                    "IdentifierValue": true
+                },
+                "customerProfilesAction": "GetCustomerProfile"
+            },
+            "3fdbe6bc-8b9b-43f6-9bc0-ca0e532f1981": {
+                "position": {
+                    "x": 824.8,
+                    "y": 73.6
+                },
+                "parameters": {
+                    "QueueId": {
+                        "displayName": "BasicQueue"
+                    }
+                },
+                "queue": {
+                    "text": "BasicQueue"
+                }
+            }
+        },
+        "Annotations": [],
+        "name": "First Email Inbound Flow (Customer Profiles)",
+        "description": "",
+        "type": "contactFlow",
+        "status": "published",
+        "hash": {}
+    },
+    "Actions": [{
+            "Parameters": {},
+            "Identifier": "c2cae8ac-f664-4393-bc1f-60a84c40867d",
+            "Type": "DisconnectParticipant",
+            "Transitions": {}
+        },
+        {
+            "Parameters": {
+                "FlowLoggingBehavior": "Enabled"
+            },
+            "Identifier": "f493079b-5671-41c6-9065-7249f1d1dc54",
+            "Type": "UpdateFlowLoggingBehavior",
+            "Transitions": {
+                "NextAction": "c1ea3edc-edbf-4c87-b1e0-bca66c17ac71"
+            }
+        },
+        {
+            "Parameters": {},
+            "Identifier": "98ee6dcb-53ad-4904-9093-bd71e271071c",
+            "Type": "TransferContactToQueue",
+            "Transitions": {
+                "NextAction": "c2cae8ac-f664-4393-bc1f-60a84c40867d",
+                "Errors": [{
+                        "NextAction": "c2cae8ac-f664-4393-bc1f-60a84c40867d",
+                        "ErrorType": "QueueAtCapacity"
+                    },
+                    {
+                        "NextAction": "c2cae8ac-f664-4393-bc1f-60a84c40867d",
+                        "ErrorType": "NoMatchingError"
+                    }
+                ]
+            }
+        },
+        {
+            "Parameters": {
+                "ProfileRequestData": {
+                    "ProfileId": "$.Customer.ProfileId",
+                    "ContactId": "$.ContactId"
+                }
+            },
+            "Identifier": "cc1482b8-87e4-4e3a-a259-804cd6010ef0",
+            "Type": "AssociateContactToCustomerProfile",
+            "Transitions": {
+                "NextAction": "3fdbe6bc-8b9b-43f6-9bc0-ca0e532f1981",
+                "Errors": [{
+                    "NextAction": "3fdbe6bc-8b9b-43f6-9bc0-ca0e532f1981",
+                    "ErrorType": "NoMatchingError"
+                }]
+            }
+        },
+        {
+            "Parameters": {
+                "ProfileRequestData": {
+                    "IdentifierName": "_email",
+                    "IdentifierValue": "$.CustomerEndpoint.Address"
+                },
+                "ProfileResponseData": [
+                    "FirstName",
+                    "LastName"
+                ]
+            },
+            "Identifier": "c1ea3edc-edbf-4c87-b1e0-bca66c17ac71",
+            "Type": "GetCustomerProfile",
+            "Transitions": {
+                "NextAction": "cc1482b8-87e4-4e3a-a259-804cd6010ef0",
+                "Errors": [{
+                        "NextAction": "3fdbe6bc-8b9b-43f6-9bc0-ca0e532f1981",
+                        "ErrorType": "NoMatchingError"
+                    },
+                    {
+                        "NextAction": "3fdbe6bc-8b9b-43f6-9bc0-ca0e532f1981",
+                        "ErrorType": "MultipleFoundError"
+                    },
+                    {
+                        "NextAction": "3fdbe6bc-8b9b-43f6-9bc0-ca0e532f1981",
+                        "ErrorType": "NoneFoundError"
+                    }
+                ]
+            }
+        },
+        {
+            "Parameters": {
+                "QueueId": "arn:aws:connect:ca-central-1:012345678901:instance/a1b2c3d4-e5f6-47g8-h9i0-j1k2l3m4n5o6/queue/a1b2c3d4-e5f6-47g8-h9i0-j1k2l3m4n5o6"
+            },
+            "Identifier": "3fdbe6bc-8b9b-43f6-9bc0-ca0e532f1981",
+            "Type": "UpdateContactTargetQueue",
+            "Transitions": {
+                "NextAction": "98ee6dcb-53ad-4904-9093-bd71e271071c",
+                "Errors": [{
+                    "NextAction": "98ee6dcb-53ad-4904-9093-bd71e271071c",
+                    "ErrorType": "NoMatchingError"
+                }]
+            }
+        }
+    ]
+}

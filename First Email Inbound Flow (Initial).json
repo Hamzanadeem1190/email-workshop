@@ -1,0 +1,102 @@
+{
+  "Version": "2019-10-30",
+  "StartAction": "4346ae62-5bbe-4707-8534-3734856004d0",
+  "Metadata": {
+    "entryPointPosition": {
+      "x": 40,
+      "y": 40
+    },
+    "ActionMetadata": {
+      "4346ae62-5bbe-4707-8534-3734856004d0": {
+        "position": {
+          "x": 147.2,
+          "y": 27.2
+        }
+      },
+      "225c5bba-0ae8-4c69-a45a-f83ac635b77c": {
+        "position": {
+          "x": 380,
+          "y": 26.4
+        },
+        "parameters": {
+          "QueueId": {
+            "displayName": "BasicQueue"
+          }
+        },
+        "queue": {
+          "text": "BasicQueue"
+        }
+      },
+      "56b31bc3-d4d5-4f7e-a8aa-f501dfcdef25": {
+        "position": {
+          "x": 618.4,
+          "y": 25.6
+        }
+      },
+      "fd2122a7-ee33-4b03-bbb7-d9a44a070d8d": {
+        "position": {
+          "x": 855.2,
+          "y": 95.2
+        }
+      }
+    },
+    "Annotations": [],
+    "name": "First Email Inbound Flow (Initial)",
+    "description": "",
+    "type": "contactFlow",
+    "status": "published",
+    "hash": {}
+  },
+  "Actions": [
+    {
+      "Parameters": {
+        "FlowLoggingBehavior": "Enabled"
+      },
+      "Identifier": "4346ae62-5bbe-4707-8534-3734856004d0",
+      "Type": "UpdateFlowLoggingBehavior",
+      "Transitions": {
+        "NextAction": "225c5bba-0ae8-4c69-a45a-f83ac635b77c"
+      }
+    },
+    {
+      "Parameters": {
+        "QueueId": "arn:aws:connect:ca-central-1:012345678901:instance/a1b2c3d4-e5f6-47g8-h9i0-j1k2l3m4n5o6/queue/a1b2c3d4-e5f6-47g8-h9i0-j1k2l3m4n5o6"
+      },
+      "Identifier": "225c5bba-0ae8-4c69-a45a-f83ac635b77c",
+      "Type": "UpdateContactTargetQueue",
+      "Transitions": {
+        "NextAction": "56b31bc3-d4d5-4f7e-a8aa-f501dfcdef25",
+        "Errors": [
+          {
+            "NextAction": "56b31bc3-d4d5-4f7e-a8aa-f501dfcdef25",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {},
+      "Identifier": "56b31bc3-d4d5-4f7e-a8aa-f501dfcdef25",
+      "Type": "TransferContactToQueue",
+      "Transitions": {
+        "NextAction": "fd2122a7-ee33-4b03-bbb7-d9a44a070d8d",
+        "Errors": [
+          {
+            "NextAction": "fd2122a7-ee33-4b03-bbb7-d9a44a070d8d",
+            "ErrorType": "QueueAtCapacity"
+          },
+          {
+            "NextAction": "fd2122a7-ee33-4b03-bbb7-d9a44a070d8d",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {},
+      "Identifier": "fd2122a7-ee33-4b03-bbb7-d9a44a070d8d",
+      "Type": "DisconnectParticipant",
+      "Transitions": {}
+    }
+  ]
+}

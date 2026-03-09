@@ -1,0 +1,48 @@
+{
+  "Version": "2019-10-30",
+  "StartAction": "39c7038d-3bff-4ed5-827a-dbfca37a1da3",
+  "Metadata": {
+    "entryPointPosition": {
+      "x": 40,
+      "y": 40
+    },
+    "ActionMetadata": {
+      "39c7038d-3bff-4ed5-827a-dbfca37a1da3": {
+        "position": {
+          "x": 171.2,
+          "y": 35.2
+        }
+      },
+      "134bf8d0-6273-4741-8916-3f2eb696402a": {
+        "position": {
+          "x": 402.4,
+          "y": 39.2
+        }
+      }
+    },
+    "Annotations": [],
+    "name": "First Email Outbound Flow",
+    "description": "",
+    "type": "outboundWhisper",
+    "status": "PUBLISHED",
+    "hash": {}
+  },
+  "Actions": [
+    {
+      "Parameters": {
+        "FlowLoggingBehavior": "Enabled"
+      },
+      "Identifier": "39c7038d-3bff-4ed5-827a-dbfca37a1da3",
+      "Type": "UpdateFlowLoggingBehavior",
+      "Transitions": {
+        "NextAction": "134bf8d0-6273-4741-8916-3f2eb696402a"
+      }
+    },
+    {
+      "Parameters": {},
+      "Identifier": "134bf8d0-6273-4741-8916-3f2eb696402a",
+      "Type": "EndFlowExecution",
+      "Transitions": {}
+    }
+  ]
+}

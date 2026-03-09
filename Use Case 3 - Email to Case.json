@@ -1,0 +1,373 @@
+{
+  "Version": "2019-10-30",
+  "StartAction": "19c29455-4b9c-4255-9278-f703dcb82754",
+  "Metadata": {
+    "entryPointPosition": {
+      "x": -137.6,
+      "y": 72.8
+    },
+    "ActionMetadata": {
+      "48171ec3-297a-4552-801d-60943b734454": {
+        "position": {
+          "x": 1015.2,
+          "y": 553.6
+        }
+      },
+      "f472538a-25d4-4282-831d-38e28ac94d43": {
+        "position": {
+          "x": 773.6,
+          "y": 491.2
+        }
+      },
+      "ff8443ef-4380-4407-a3f0-25a8cb53b77c": {
+        "position": {
+          "x": 268,
+          "y": 636
+        },
+        "parameters": {
+          "CaseTemplateId": {
+            "displayName": "EmailToCase"
+          },
+          "CaseRequestFields": {
+            "customer_id": {
+              "useDynamic": true
+            },
+            "status": {
+              "displayName": "Open"
+            },
+            "title": {
+              "useDynamic": true
+            }
+          }
+        },
+        "action": "createCaseAction",
+        "templateName": "EmailToCase",
+        "requestFieldsOptions": {
+          "status": "Open"
+        },
+        "requiredFieldsOptions": []
+      },
+      "19c29455-4b9c-4255-9278-f703dcb82754": {
+        "position": {
+          "x": -13.6,
+          "y": 64.8
+        }
+      },
+      "8b4a794a-83b3-4cce-ab82-12a42f121e76": {
+        "position": {
+          "x": 479.2,
+          "y": 51.2
+        },
+        "parameters": {
+          "ProfileRequestData": {
+            "ProfileId": {
+              "useDynamic": true
+            },
+            "ContactId": {
+              "useDynamic": true
+            }
+          }
+        }
+      },
+      "5a3e473a-f1a5-4ae7-9330-1a13eaeabda1": {
+        "position": {
+          "x": 712.8,
+          "y": 59.2
+        },
+        "parameters": {
+          "QueueId": {
+            "displayName": "BasicQueue"
+          }
+        },
+        "queue": {
+          "text": "BasicQueue"
+        }
+      },
+      "8b89c14f-29a9-4b00-9b5c-e50d3f252848": {
+        "position": {
+          "x": 226.4,
+          "y": 62.4
+        },
+        "parameters": {
+          "ProfileRequestData": {
+            "IdentifierName": {
+              "displayName": "Email"
+            },
+            "IdentifierValue": {
+              "useDynamic": true
+            }
+          }
+        },
+        "useDynamic": {
+          "IdentifierName": true,
+          "IdentifierValue": true
+        },
+        "customerProfilesAction": "GetCustomerProfile"
+      },
+      "f09a3cbc-ae14-4b20-adcb-4e55d36e5274": {
+        "position": {
+          "x": -44,
+          "y": 374.4
+        },
+        "conditionMetadata": [
+          {
+            "id": "8bdc29d9-e620-47a5-8b58-d0d511061cbc",
+            "operator": {
+              "name": "Contains",
+              "value": "Contains",
+              "shortDisplay": "contains"
+            },
+            "value": "-"
+          }
+        ]
+      },
+      "b936df35-ac69-402d-8ff3-22d6df94e3ba": {
+        "position": {
+          "x": 532.8,
+          "y": 483.2
+        },
+        "parameters": {
+          "Attributes": {
+            "CaseId": {
+              "useDynamic": true
+            }
+          }
+        },
+        "dynamicParams": [
+          "CaseId"
+        ]
+      },
+      "c745c16d-b774-4a60-9893-f294d06ee265": {
+        "position": {
+          "x": 268,
+          "y": 339.2
+        },
+        "parameters": {
+          "CaseRequestFields": {
+            "customer_id": {
+              "useDynamic": true
+            },
+            "status": {
+              "displayName": "Open"
+            }
+          }
+        },
+        "action": "getCaseAction",
+        "requestFieldsOptions": {
+          "status": "Open"
+        },
+        "responseFieldsOptions": {}
+      }
+    },
+    "Annotations": [],
+    "name": "Use Case 3 - Email to Case",
+    "description": "",
+    "type": "contactFlow",
+    "status": "PUBLISHED",
+    "hash": {}
+  },
+  "Actions": [
+    {
+      "Parameters": {},
+      "Identifier": "48171ec3-297a-4552-801d-60943b734454",
+      "Type": "DisconnectParticipant",
+      "Transitions": {}
+    },
+    {
+      "Parameters": {},
+      "Identifier": "f472538a-25d4-4282-831d-38e28ac94d43",
+      "Type": "TransferContactToQueue",
+      "Transitions": {
+        "NextAction": "48171ec3-297a-4552-801d-60943b734454",
+        "Errors": [
+          {
+            "NextAction": "48171ec3-297a-4552-801d-60943b734454",
+            "ErrorType": "QueueAtCapacity"
+          },
+          {
+            "NextAction": "48171ec3-297a-4552-801d-60943b734454",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "LinkContactToCase": "true",
+        "CaseTemplateId": "bce6d763-dfc3-4a50-b9c7-15bf4274a781",
+        "CaseRequestFields": {
+          "customer_id": "$.Customer.ProfileARN",
+          "status": "open",
+          "title": "$.SegmentAttributes['connect:EmailSubject']"
+        }
+      },
+      "Identifier": "ff8443ef-4380-4407-a3f0-25a8cb53b77c",
+      "Type": "CreateCase",
+      "Transitions": {
+        "NextAction": "b936df35-ac69-402d-8ff3-22d6df94e3ba",
+        "Errors": [
+          {
+            "NextAction": "b936df35-ac69-402d-8ff3-22d6df94e3ba",
+            "ErrorType": "ContactNotLinked"
+          },
+          {
+            "NextAction": "b936df35-ac69-402d-8ff3-22d6df94e3ba",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "FlowLoggingBehavior": "Enabled"
+      },
+      "Identifier": "19c29455-4b9c-4255-9278-f703dcb82754",
+      "Type": "UpdateFlowLoggingBehavior",
+      "Transitions": {
+        "NextAction": "8b89c14f-29a9-4b00-9b5c-e50d3f252848"
+      }
+    },
+    {
+      "Parameters": {
+        "ProfileRequestData": {
+          "ProfileId": "$.Customer.ProfileId",
+          "ContactId": "$.ContactId"
+        }
+      },
+      "Identifier": "8b4a794a-83b3-4cce-ab82-12a42f121e76",
+      "Type": "AssociateContactToCustomerProfile",
+      "Transitions": {
+        "NextAction": "5a3e473a-f1a5-4ae7-9330-1a13eaeabda1",
+        "Errors": [
+          {
+            "NextAction": "5a3e473a-f1a5-4ae7-9330-1a13eaeabda1",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "QueueId": "arn:aws:connect:ca-central-1:012345678901:instance/a1b2c3d4-e5f6-47g8-h9i0-j1k2l3m4n5o6/queue/a1b2c3d4-e5f6-47g8-h9i0-j1k2l3m4n5o6"
+      },
+      "Identifier": "5a3e473a-f1a5-4ae7-9330-1a13eaeabda1",
+      "Type": "UpdateContactTargetQueue",
+      "Transitions": {
+        "NextAction": "f09a3cbc-ae14-4b20-adcb-4e55d36e5274",
+        "Errors": [
+          {
+            "NextAction": "f09a3cbc-ae14-4b20-adcb-4e55d36e5274",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "ProfileRequestData": {
+          "IdentifierName": "_email",
+          "IdentifierValue": "$.CustomerEndpoint.Address"
+        },
+        "ProfileResponseData": []
+      },
+      "Identifier": "8b89c14f-29a9-4b00-9b5c-e50d3f252848",
+      "Type": "GetCustomerProfile",
+      "Transitions": {
+        "NextAction": "8b4a794a-83b3-4cce-ab82-12a42f121e76",
+        "Errors": [
+          {
+            "NextAction": "5a3e473a-f1a5-4ae7-9330-1a13eaeabda1",
+            "ErrorType": "NoMatchingError"
+          },
+          {
+            "NextAction": "5a3e473a-f1a5-4ae7-9330-1a13eaeabda1",
+            "ErrorType": "MultipleFoundError"
+          },
+          {
+            "NextAction": "5a3e473a-f1a5-4ae7-9330-1a13eaeabda1",
+            "ErrorType": "NoneFoundError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "ComparisonValue": "$.RelatedContactId"
+      },
+      "Identifier": "f09a3cbc-ae14-4b20-adcb-4e55d36e5274",
+      "Type": "Compare",
+      "Transitions": {
+        "NextAction": "ff8443ef-4380-4407-a3f0-25a8cb53b77c",
+        "Conditions": [
+          {
+            "NextAction": "c745c16d-b774-4a60-9893-f294d06ee265",
+            "Condition": {
+              "Operator": "TextContains",
+              "Operands": [
+                "-"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "ff8443ef-4380-4407-a3f0-25a8cb53b77c",
+            "ErrorType": "NoMatchingCondition"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Attributes": {
+          "CaseId": "$.Case.case_id"
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "b936df35-ac69-402d-8ff3-22d6df94e3ba",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "f472538a-25d4-4282-831d-38e28ac94d43",
+        "Errors": [
+          {
+            "NextAction": "f472538a-25d4-4282-831d-38e28ac94d43",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "LinkContactToCase": "true",
+        "GetLastUpdatedCase": "true",
+        "CaseRequestFields": {
+          "customer_id": "$.Customer.ProfileARN",
+          "status": "open"
+        }
+      },
+      "Identifier": "c745c16d-b774-4a60-9893-f294d06ee265",
+      "Type": "GetCase",
+      "Transitions": {
+        "NextAction": "b936df35-ac69-402d-8ff3-22d6df94e3ba",
+        "Errors": [
+          {
+            "NextAction": "b936df35-ac69-402d-8ff3-22d6df94e3ba",
+            "ErrorType": "ContactNotLinked"
+          },
+          {
+            "NextAction": "b936df35-ac69-402d-8ff3-22d6df94e3ba",
+            "ErrorType": "MultipleFound"
+          },
+          {
+            "NextAction": "b936df35-ac69-402d-8ff3-22d6df94e3ba",
+            "ErrorType": "NoneFound"
+          },
+          {
+            "NextAction": "b936df35-ac69-402d-8ff3-22d6df94e3ba",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    }
+  ]
+}
